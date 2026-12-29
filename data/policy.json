@@ -1,0 +1,22 @@
+{
+  "approval_limit": 10000,
+  "price_tolerance_percent": 2,
+  "decisions": {
+    "APPROVE": "All checks pass and the invoice total is below the approval limit",
+    "PENDING_HUMAN_APPROVAL": "All checks pass but the invoice total is at or above the approval limit, so a person must approve the payment",
+    "ESCALATE": "A person must review the invoice before any decision",
+    "REJECT": "The invoice must not be paid and is returned to the vendor"
+  },
+  "rules": [
+    "P1: The invoice must pass the eight validation rules R1 to R8 (arithmetic, dates, required fields, currency); otherwise REJECT",
+    "P2: A duplicate invoice (same vendor and invoice number already paid) is REJECTED",
+    "P3: An invoice from a blocked vendor is REJECTED",
+    "P4: An unknown vendor is ESCALATED",
+    "P5: An invoice with no PO number, an unknown PO number, or a PO that belongs to a different vendor is ESCALATED",
+    "P6: Each invoiced line must match a PO line, with the unit price within the price tolerance; otherwise ESCALATE",
+    "P7: The invoiced quantity of a line must not exceed the quantity received; otherwise ESCALATE",
+    "P8: If all checks pass and the total is at or above the approval limit, the decision is PENDING_HUMAN_APPROVAL",
+    "P9: If all checks pass and the total is below the approval limit, the decision is APPROVE"
+  ],
+  "precedence": "When several rules fail, the most severe outcome wins: REJECT, then ESCALATE, then PENDING_HUMAN_APPROVAL, then APPROVE"
+}
