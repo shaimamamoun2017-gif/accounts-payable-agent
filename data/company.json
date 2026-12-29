@@ -1,0 +1,50 @@
+{
+  "company": "Meridian Trading Co. (fictional)",
+  "currency": "SAR",
+  "vendors": [
+    {"vendor_id": "V001", "name": "Al Noor Office Supplies", "status": "active"},
+    {"vendor_id": "V002", "name": "Desert Line Logistics", "status": "active"},
+    {"vendor_id": "V003", "name": "Falcon Tech Solutions", "status": "active"},
+    {"vendor_id": "V004", "name": "Oasis Cleaning Services", "status": "active"},
+    {"vendor_id": "V005", "name": "Red Sea Printing House", "status": "active"},
+    {"vendor_id": "V006", "name": "Sahara Auto Parts", "status": "blocked", "reason": "failed compliance review"}
+  ],
+  "purchase_orders": [
+    {"po_number": "PO-1001", "vendor_id": "V001", "lines": [
+      {"description": "A4 paper (box)", "quantity": 50, "unit_price": 22.00},
+      {"description": "Printer toner cartridge", "quantity": 10, "unit_price": 150.00}]},
+    {"po_number": "PO-1002", "vendor_id": "V003", "lines": [
+      {"description": "Consulting hour", "quantity": 80, "unit_price": 300.00},
+      {"description": "Website maintenance (month)", "quantity": 3, "unit_price": 1200.00}]},
+    {"po_number": "PO-1003", "vendor_id": "V004", "lines": [
+      {"description": "Cleaning service (visit)", "quantity": 12, "unit_price": 350.00}]},
+    {"po_number": "PO-1004", "vendor_id": "V005", "lines": [
+      {"description": "Banner printing (m2)", "quantity": 40, "unit_price": 55.00},
+      {"description": "Business cards (box)", "quantity": 20, "unit_price": 90.00}]},
+    {"po_number": "PO-1005", "vendor_id": "V002", "lines": [
+      {"description": "Courier delivery", "quantity": 100, "unit_price": 35.00}]},
+    {"po_number": "PO-1006", "vendor_id": "V003", "lines": [
+      {"description": "Laptop bag", "quantity": 30, "unit_price": 120.00},
+      {"description": "Wireless mouse", "quantity": 30, "unit_price": 55.00},
+      {"description": "USB flash drive 64GB", "quantity": 30, "unit_price": 40.00}]},
+    {"po_number": "PO-1007", "vendor_id": "V001", "lines": [
+      {"description": "Office chair", "quantity": 20, "unit_price": 650.00}]},
+    {"po_number": "PO-1008", "vendor_id": "V006", "lines": [
+      {"description": "Spare parts kit", "quantity": 5, "unit_price": 800.00}]}
+  ],
+  "goods_receipts": [
+    {"po_number": "PO-1001", "received": {"A4 paper (box)": 50, "Printer toner cartridge": 10}},
+    {"po_number": "PO-1002", "received": {"Consulting hour": 60, "Website maintenance (month)": 3}},
+    {"po_number": "PO-1003", "received": {"Cleaning service (visit)": 12}},
+    {"po_number": "PO-1004", "received": {"Banner printing (m2)": 40, "Business cards (box)": 20}},
+    {"po_number": "PO-1005", "received": {"Courier delivery": 70}},
+    {"po_number": "PO-1006", "received": {"Laptop bag": 30, "Wireless mouse": 30, "USB flash drive 64GB": 30}},
+    {"po_number": "PO-1007", "received": {"Office chair": 20}},
+    {"po_number": "PO-1008", "received": {"Spare parts kit": 5}}
+  ],
+  "paid_invoices": [
+    {"vendor_id": "V003", "invoice_number": "FT-2026-088", "po_number": "PO-1006", "total": 7417.50, "status": "paid"},
+    {"vendor_id": "V001", "invoice_number": "AN-3391", "po_number": "PO-0990", "total": 1840.00, "status": "paid"},
+    {"vendor_id": "V005", "invoice_number": "RSP-5520", "po_number": "PO-0987", "total": 2530.00, "status": "paid"}
+  ]
+}
