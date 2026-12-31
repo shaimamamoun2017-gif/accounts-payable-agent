@@ -110,7 +110,7 @@ class GeminiAdapter:
         return self._generate()
 
     def _generate(self):
-        delays = [5, 20, 60]
+        delays = [10, 30, 90, 180]
         for attempt in range(len(delays) + 1):
             try:
                 self.calls += 1
